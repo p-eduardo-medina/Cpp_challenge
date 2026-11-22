@@ -121,16 +121,102 @@ int minLength(const std::vector<int>& values, int n) {
 	}else return score;
 }
 
+std::string kthBinary(int n, int k) {
+	std::vector<std::vector<int>> bin = { { 0 } };
+	for (int i = 1; i < pow(2, n); i++) {
+		int x = i;
+		std::vector<int> bina;
+		while (x > 0) {
+			bina.push_back(x % 2);
+			x /= 2;
+		}
+		bin.push_back(bina);
+	}
+	std::sort(bin.begin(), bin.end(),
+		[](const std::vector<int>& a, const std::vector<int>& b) {
+			const int unosA = std::accumulate(a.begin(), a.end(), 0);
+			const int unosB = std::accumulate(b.begin(), b.end(), 0);
+
+			if (unosA != unosB)
+				return unosA > unosB;  // más unos primero
+
+			auto inicioA = std::find_if(a.begin(), a.end(), [](int bit) { return bit != 0; });
+			auto inicioB = std::find_if(b.begin(), b.end(), [](int bit) { return bit != 0; });
+
+			const auto largoA = std::distance(inicioA, a.end());
+			const auto largoB = std::distance(inicioB, b.end());
+
+			if (largoA != largoB)
+				return largoA < largoB;  // menor valor primero
+
+			return std::lexicographical_compare(inicioA, a.end(), inicioB, b.end());
+		});
+	std::vector<std::string> result;
+	for (const auto& binar : bin) {
+		std::string s = "";
+		for (int n : binar) {
+			s += std::to_string(n);
+		}
+		std::reverse(s.begin(), s.end());
+		result.push_back(s);
+	}
+	return "0b" + result[k - 1];
+}
+
+#include <string>
+#include <sstream>
+std::vector<std::string> split(const std::string& texto, char separador) {
+	std::stringstream ss(texto);
+	std::string parte;
+	std::vector<std::string> resultado;
+
+	while (std::getline(ss, parte, separador)) {
+		resultado.push_back(parte);
+	}
+
+	return resultado;
+}
+std::string reverseSort(const std::string& sentence) {
+	std::vector<std::string> Words = split(sentence, ' ');
+	std::sort(Words.begin(), Words.end(),
+		[](std::string a, std::string b) {
+			if (a.length() > b.length()) {
+				return true;
+			}
+			else if (a.length() == b.length()) {
+				std::string textoA = a, textoB = b;
+				std::transform(textoA.begin(), textoA.end(), textoA.begin(),
+					[](unsigned char c) {
+						return static_cast<char>(std::tolower(c));
+					});
+				std::transform(textoB.begin(), textoB.end(), textoB.begin(),
+					[](unsigned char c) {
+						return static_cast<char>(std::tolower(c));
+					});
+				return textoA > textoB;
+			}
+			else {
+				return false;
+			}
+		});
+	std::string resultado;
+	for (const auto& parte : Words) 	resultado += (parte + " ");
+	return resultado.substr(0, resultado.size() - 1);
+}
 
 int main()
 {
 	//isPrimPythTriple({ 4, 5, 3 });
-	champions(std::vector<Team>{
-		Team("Manchester United", 30, 3, 5, 88, 20),
-			Team("Arsenal", 24, 6, 8, 98, 29),
-			Team("Chelsea", 22, 8, 8, 98, 29)
-	});// ➞ "Manchester United"
-	minLength({1,2,2,6,5,5,11 }, 10);
-
+	//champions(std::vector<Team>{
+	//	Team("Manchester United", 30, 3, 5, 88, 20),
+	//		Team("Arsenal", 24, 6, 8, 98, 29),
+	//		Team("Chelsea", 22, 8, 8, 98, 29)
+	//});// ➞ "Manchester United"
+	//minLength({1,2,2,6,5,5,11 }, 10);
+	//	std::cout <<kthBinary(3, 5) << std::endl;  // "0b1"
+	std::cout<<reverseSort("You've rocked the pragmatic world in the making!") << std::endl ;//⟞ "pragmatic making! You've rocked world the the in"
+	std::cout<<reverseSort("Tesh makes my world worth enjoying and living for.") << std::endl;// ⟞ "enjoying living worth world makes Tesh for. and my"
+	std::cout<<reverseSort("Shaken by the bloody truth and crazy lies.") << std::endl;// ⟞ "Shaken bloody truth lies. crazy the and by"
+	std::cout<<reverseSort("Java streams and collections are fun to program with!") << std::endl;// ⟞ "collections streams program with! Java fun are and to"
 }
 
