@@ -204,6 +204,32 @@ std::string reverseSort(const std::string& sentence) {
 	return resultado.substr(0, resultado.size() - 1);
 }
 
+
+std::vector<std::vector<int>> matrixMult(const std::vector<std::vector<int>>&a, const std::vector<std::vector<int>>& b) { 
+	std::vector<std::vector<int>> c = { {0,0},{0,0} };
+	for (int i = 0; i < 2;i++) {
+		for (int j = 0; j < 2;j++) {
+			for (int i2 = 0;i2 < 2;i2++) c[i][j] += a[i][i2]*b[i2][j];
+		}
+	}
+	return c;
+}
+
+
+bool isAlternating(int num) {
+	if (num <= 0) return false;
+	bool flag1 = (num % 10) % 2 == 0;
+	num /= 10;
+	while (num > 0) {
+		bool flag2 = ((num % 10) % 2 == 0);
+		if (flag1 == flag2) return false;
+		flag1 = flag2;
+		num /= 10;
+	}
+	return true;
+}
+
+
 int main()
 {
 	//isPrimPythTriple({ 4, 5, 3 });
@@ -211,12 +237,21 @@ int main()
 	//	Team("Manchester United", 30, 3, 5, 88, 20),
 	//		Team("Arsenal", 24, 6, 8, 98, 29),
 	//		Team("Chelsea", 22, 8, 8, 98, 29)
-	//});// ➞ "Manchester United"
-	//minLength({1,2,2,6,5,5,11 }, 10);
+	//	});// ➞ "Manchester United"
+	//	minLength({1,2,2,6,5,5,11 }, 10);
 	//	std::cout <<kthBinary(3, 5) << std::endl;  // "0b1"
-	std::cout<<reverseSort("You've rocked the pragmatic world in the making!") << std::endl ;//⟞ "pragmatic making! You've rocked world the the in"
-	std::cout<<reverseSort("Tesh makes my world worth enjoying and living for.") << std::endl;// ⟞ "enjoying living worth world makes Tesh for. and my"
-	std::cout<<reverseSort("Shaken by the bloody truth and crazy lies.") << std::endl;// ⟞ "Shaken bloody truth lies. crazy the and by"
-	std::cout<<reverseSort("Java streams and collections are fun to program with!") << std::endl;// ⟞ "collections streams program with! Java fun are and to"
+	//	std::cout<<reverseSort("You've rocked the pragmatic world in the making!") << std::endl ;//⟞ "pragmatic making! You've rocked world the the in"
+	//	matrixMult(std::vector<std::vector<int>>{std::vector<int>{4, 2}, std::vector<int>{3, 1}}, std::vector<std::vector<int>>{std::vector<int>{5, 6}, std::vector<int>{3, 8}}); // std::vector<std::vector<int>>{std::vector<int>{26, 40}, std::vector<int>{18, 26}}
+	isAlternating(123);
+	isAlternating(67);// ➞ true
+		// 6 is even, 7 is odd
+
+	isAlternating(2380);// ➞ false
+		// 2 is even, 3 is odd, 8 is even, 0 is even
+
+	isAlternating(75);// ➞ false
+		// 7 is odd, 5 is odd
+
+
 }
 
