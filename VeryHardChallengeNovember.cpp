@@ -229,6 +229,18 @@ bool isAlternating(int num) {
 	return true;
 }
 
+bool isHappy(int n) { 
+	int sum = 0;
+	while (n >= 9) {
+		const int steps = std::log10(n);
+		for (int i = 0; i <= steps; i++) {
+			sum += (n % 10) * (n % 10);
+			n /= 10;
+		}
+		n = sum, sum = 0;
+	}
+	return n==1;
+}
 
 int main()
 {
@@ -242,16 +254,13 @@ int main()
 	//	std::cout <<kthBinary(3, 5) << std::endl;  // "0b1"
 	//	std::cout<<reverseSort("You've rocked the pragmatic world in the making!") << std::endl ;//⟞ "pragmatic making! You've rocked world the the in"
 	//	matrixMult(std::vector<std::vector<int>>{std::vector<int>{4, 2}, std::vector<int>{3, 1}}, std::vector<std::vector<int>>{std::vector<int>{5, 6}, std::vector<int>{3, 8}}); // std::vector<std::vector<int>>{std::vector<int>{26, 40}, std::vector<int>{18, 26}}
-	isAlternating(123);
-	isAlternating(67);// ➞ true
-		// 6 is even, 7 is odd
-
-	isAlternating(2380);// ➞ false
-		// 2 is even, 3 is odd, 8 is even, 0 is even
-
-	isAlternating(75);// ➞ false
-		// 7 is odd, 5 is odd
-
+	//	isAlternating(123);
+	isHappy(139);
+	isHappy(67);
+	isHappy(89)   ;
+	isHappy(1327) ;
+	isHappy(2871) ;
+	isHappy(3970) ;
 
 }
 
